@@ -1,6 +1,6 @@
 import functools
 from typing import Callable
-
+#
 def log_calls(func: Callable) -> Callable:
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
