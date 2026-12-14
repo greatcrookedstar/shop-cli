@@ -1,12 +1,14 @@
 import functools
 from typing import Callable
+import logging
+logger = logging.getLogger("shopcli")
 
 def log_calls(func: Callable) -> Callable:
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
-        print(f"[LOG] Вызов '{func.__name__}'...")
+        logger.debug(f"[LOG] Вызов '{func.__name__}'...")
         result = func(*args, **kwargs)
-        print(f"[LOG] Результат: {result}")
+        logger.debug(f"[LOG] Результат: {result}")
         return result
     return wrapper
 
@@ -28,7 +30,7 @@ def retry(times: int = 3) -> Callable:
                     return func(*args, **kwargs)
                 except Exception as e:
                     last_exception = e
-                    print(f"[RETRY] Попытка {attempt + 1} провалилась: {e}")
+                    logger.debug(f"[RETRY] Попытка {attempt + 1} провалилась: {e}")
             raise last_exception
         return wrapper
     return decorator

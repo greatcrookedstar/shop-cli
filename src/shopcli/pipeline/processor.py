@@ -1,5 +1,6 @@
 from typing import List, Dict, Callable
-
+import logging
+logger = logging.getLogger("shopcli")
 class CheckoutPipeline:
     def __init__(self, operations: List[Callable]):
         self._operations = operations
@@ -8,7 +9,7 @@ class CheckoutPipeline:
         current_items = items
         for op in self._operations:
             op_name = getattr(op, 'custom_name', op.__name__)
-            print(f"--- Шаг конвейера: {op_name} ---")
+            logger.debug(f"Шаг конвейера: {op_name} ")
             current_items = op(current_items)
         return current_items
 
