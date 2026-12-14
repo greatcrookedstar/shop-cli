@@ -5,3 +5,16 @@
 ## Установка
 ```bash
 pip install -r requirements.txt
+## Логирование
+Утилита использует модуль `logging`. Все логи пишутся в файл `data/app.log` (режим дозаписи).
+- Без флага `-v` в консоль выводятся только `INFO`, `WARNING`, `ERROR`.
+- С флагом `-v` включается уровень `DEBUG` (видны все шаги конвейера).
+
+## Отладка
+Для отладки использовался встроенный отладчик PyCharm. Были найдены и исправлены 7 багов в скрипте `buggy_cart.py` (подробности в `REPORT_DEBUGGING.md`). Запуск отладчика: клик слева от номера строки (breakpoint) и Shift+F9.
+
+## Профилирование
+Для анализа производительности использовались `cProfile` и `timeit`.
+Запуск cProfile:
+`python -m cProfile -s cumulative main.py -i data/input.json -m process`
+Результаты в `REPORT_PROFILING.md`.
